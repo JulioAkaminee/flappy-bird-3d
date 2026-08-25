@@ -28,9 +28,9 @@ function stripeTexture() {
   canvas.width = 64
   canvas.height = 64
   const ctx = canvas.getContext('2d')
-  ctx.fillStyle = '#d7b25a'
+  ctx.fillStyle = '#7ecf38'
   ctx.fillRect(0, 0, 64, 64)
-  ctx.fillStyle = '#c9a24c'
+  ctx.fillStyle = '#6bb82c'
   for (let i = 0; i < 8; i += 1) {
     ctx.fillRect(i * 8, 0, 4, 64)
   }
@@ -82,6 +82,7 @@ export class World {
 
     const groundMat = new THREE.MeshStandardMaterial({
       map: stripeTexture(),
+      color: 0x8fd63f,
       roughness: 0.9,
       metalness: 0,
     })

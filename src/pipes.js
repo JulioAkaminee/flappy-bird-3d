@@ -72,7 +72,7 @@ export class Pipes {
         top,
         bottom,
         x: CONFIG.firstPipeX + i * CONFIG.pipeSpacing,
-        gapCenter: randomGapCenter(),
+        gapCenter: i === 0 ? 3.55 : randomGapCenter(),
         scored: false,
       })
     }
@@ -90,7 +90,7 @@ export class Pipes {
   reset() {
     this.items.forEach((pipe, i) => {
       pipe.x = CONFIG.firstPipeX + i * CONFIG.pipeSpacing
-      pipe.gapCenter = randomGapCenter()
+      pipe.gapCenter = i === 0 ? 3.55 : randomGapCenter()
       pipe.scored = false
     })
     this.layoutAll()

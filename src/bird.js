@@ -80,7 +80,7 @@ export class Bird {
     this.flapT = 0
     this.time = 0
     this.group.position.set(CONFIG.birdX, this.y, 0)
-    this.group.rotation.set(0, 0, 0)
+    this.group.rotation.set(0, -0.35, 0)
   }
 
   flap() {
@@ -112,6 +112,7 @@ export class Bird {
     this.group.position.y = this.y
     const pitch = idle ? Math.sin(this.time * CONFIG.hoverSpeed) * 0.08 : this.vy * 0.075
     this.group.rotation.z = THREE.MathUtils.clamp(pitch, -0.85, 0.55)
+    this.group.rotation.y = -0.35
     this.group.rotation.x = Math.sin((this.time || 0) * 3) * 0.03
   }
 }
